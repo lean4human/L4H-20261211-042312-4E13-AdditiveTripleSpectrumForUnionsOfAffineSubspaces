@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042312-4E13-AdditiveTripleSpectrumForUnionsOfAffineSubspaces",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each choice of the parameters below, determine exactly which values in the additive triple spectrum $r_n(s,t)$ can be attained by a pair $(A,B)$ for which $B$ is a disjoint union of at most $k$ affine subspaces of $V_n$. The affine subspaces may have different dimensions.",
+          "title": "Additive triple spectrum for unions of affine subspaces",
+          "value": "The question asks which ordered additive triple counts occur with a prescribed bound on the number of disjoint affine pieces. The Lean formulation states a membership criterion using dimensions of intersections of the direction subspaces and the number of shifts with each possible overlap."
+        },
+        "zh": {
+          "statement": "对下述参数的每一种取值，确定加法三元组谱 $r_n(s,t)$ 中哪些值可由满足下列条件的集合对 $(A,B)$ 取得。$B$ 是 $V_n$ 中至多 $k$ 个两两不交的仿射子空间之并，这些仿射子空间的维数可以不同。",
+          "title": "仿射子空间并的加法三元组谱",
+          "value": "题目要求确定当两两不交的仿射子空间数目有上限时，哪些有序加法三元组计数可以取得。Lean 表述用方向子空间交集的维数及产生各重叠大小的平移向量数给出成员判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laura Johnson",
+          "Ananthakrishnan Ravi"
+        ],
+        "locator": "Section 7.3, final paragraph, Problem 7.6, page 19",
+        "path": "README.md",
+        "prior_credit": "Laura Johnson and Ananthakrishnan Ravi posed Problem 7.6 in their 2026 preprint. Their Proposition 7.2 and the translation identity in Section 2 give the single affine subspace case.",
+        "revision": "1104a67eb8e85e640dfc2eca7c268125ec53c6f2",
+        "sha256": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a"
+      },
+      "state": "preparing",
+      "target_digest": "d76633ba5adafb890589b61a4fca8d138043832c14d55d851442ad763b8e31c4"
+    }
+  }
 }
