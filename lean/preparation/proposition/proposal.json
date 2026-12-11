@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,s,t,k$ be integers with $n\\ge 1$, $1\\le s,t\\le N$, and $k\\ge 1$, where $V_n=\\mathbb{F}_3^n$ and $N=3^n$.",
+      "id": "parameter-range-and-ambient",
+      "lean_fragment": "∀ n s t k : ℕ,\n      1 ≤ n → 1 ≤ s → s ≤ 3 ^ n → 1 ≤ t → t ≤ 3 ^ n → 1 ≤ k →\n      let V := Fin n → ZMod 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $A,B\\subseteq V_n$ with $|A|=s$ and $|B|=t$, put",
+      "id": "sets-and-cardinalities",
+      "lean_fragment": "(∃ A B : Finset V,\n          A.card = s ∧ B.card = t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r(A,B,B)=\\bigl|\\{(a,b,b')\\in A\\times B\\times B : a+b=b'\\}\\bigr|.",
+      "id": "ordered-triple-count",
+      "lean_fragment": "((A.product (B.product B)).filter (fun p => p.1 + p.2.1 = p.2.2)).card =\n            value) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The affine subspaces may have different dimensions.",
+      "id": "affine-decomposition",
+      "lean_fragment": "(∃ (m : ℕ) (offsets : Fin m → V) (directions : Fin m → Submodule (ZMod 3) V),\n            1 ≤ m ∧ m ≤ k ∧\n            (∀ i j : Fin m, i ≠ j → ∀ x : V,\n              x - offsets i ∈ directions i → x - offsets j ∉ directions j) ∧\n            (∀ x : V, x ∈ B ↔ ∃ i : Fin m, x - offsets i ∈ directions i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B$ is a disjoint union of at most $k$ affine subspaces of $V_n$.",
+      "id": "disjointness-and-union-size",
+      "lean_fragment": "1 ≤ m ∧ m ≤ k ∧\n          (∀ i j : Fin m, i ≠ j → offsets j - offsets i ∉ directions i ⊔ directions j) ∧\n          Finset.sum Finset.univ\n            (fun i : Fin m => 3 ^ Module.finrank (ZMod 3) ↥(directions i)) = t ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The triples are ordered. The sets $A$ and $B$ may intersect.",
+      "id": "ordered-block-overlap",
+      "lean_fragment": "let weight : V → ℕ := fun a =>\n            Finset.sum Finset.univ (fun p : Fin m × Fin m =>\n              if a + offsets p.1 - offsets p.2 ∈ directions p.1 ⊔ directions p.2 then\n                3 ^ Module.finrank (ZMod 3) ↥(directions p.1 ⊓ directions p.2)\n              else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each choice of the parameters below, determine exactly which values in the additive triple spectrum $r_n(s,t)$ can be attained",
+      "id": "pointwise-spectrum-criterion",
+      "lean_fragment": "∃ counts : Fin (t + 1) → ℕ,\n            (∀ j : Fin (t + 1),\n              counts j ≤ ((Finset.univ : Finset V).filter (fun a => weight a = j.val)).card) ∧\n            Finset.sum Finset.univ counts = s ∧\n            Finset.sum Finset.univ (fun j : Fin (t + 1) => j.val * counts j) = value)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1104a67eb8e85e640dfc2eca7c268125ec53c6f2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target characterizes membership for each proposed count. It computes overlaps from affine offsets and direction subspaces and gives necessary and sufficient conditions on how many shifts can be selected from each overlap class.",
+      "credit": "Laura Johnson and Ananthakrishnan Ravi posed Problem 7.6 in the first version of their 2026 preprint. Their translation identity and Proposition 7.2 together resolve the single affine subspace case. The general overlap and multiplicity criterion is the formalization used for this target.",
+      "motivation": "The additive triple spectrum records all attainable counts at fixed set sizes. A bound on the number of disjoint affine pieces of the second set can remove values from that spectrum. The question asks for the exact remaining values for every admissible parameter choice.",
+      "statement": "For each choice of the parameters below, determine exactly which values in the additive triple spectrum $r_n(s,t)$ can be attained by a pair $(A,B)$ for which $B$ is a disjoint union of at most $k$ affine subspaces of $V_n$. The affine subspaces may have different dimensions.",
+      "title": "Additive triple spectrum for unions of affine subspaces"
+    },
+    "zh": {
+      "contribution": "Lean 目标逐个判定候选计数能否取得。它用仿射分块的偏移向量与方向子空间计算重叠大小，再给出从每类平移中选取向量的充要条件。",
+      "credit": "Laura Johnson 与 Ananthakrishnan Ravi 在其二〇二六年预印本第一版提出第七点六题。两位作者的平移不变性与命题七点二共同解决了单个仿射子空间的情形。一般分块的重叠与重数判据是本目标采用的形式化表述。",
+      "motivation": "加法三元组谱记录固定集合大小下的全部可达计数。若第二个集合是数目受限的两两不交仿射子空间之并，可达谱可能缩小。原题询问每组容许参数下的确切可达谱。",
+      "statement": "对下述参数的每一种取值，确定加法三元组谱 $r_n(s,t)$ 中哪些值可由满足下列条件的集合对 $(A,B)$ 取得。$B$ 是 $V_n$ 中至多 $k$ 个两两不交的仿射子空间之并，这些仿射子空间的维数可以不同。",
+      "title": "仿射子空间并的加法三元组谱"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042312-4E13-AdditiveTripleSpectrumForUnionsOfAffineSubspaces",
+  "review_scope": {
+    "boundary_cases": "The prescribed positive size precludes an empty partition. The one-piece case gives the single affine subspace spectrum. When the piece bound reaches the second-set size, singleton pieces realize any choice of that set.",
+    "correspondence": {
+      "conclusion": "For each proposed count, attainment by an admissible pair is equivalent to an affine decomposition with shift multiplicities satisfying the class capacities, first-set size and weighted total.",
+      "correspondence": "Pairwise disjointness gives the union size and makes contributions from the ordered pairs of pieces add without duplication. Choosing independently within overlap classes recovers a set of shifts of the prescribed size and score.",
+      "definitions": "Ambient vectors are coordinate functions over the field of three elements. Finite sets encode the two subsets. An affine piece is represented by an offset and a linear direction submodule.",
+      "hypotheses": "The dimension and the piece bound are positive integers. Each set size is between one and the ambient cardinality. Pieces may differ in dimension and the two sets themselves may overlap.",
+      "reviewer": "site-review-BJJGjYW9Znczv4RBiiTnsL8K89l19IzcXIthDN4iTYU",
+      "scope": "The paper asks for the full spectrum under the affine restriction. The right-hand criterion is the editorial Lean formulation. The paper provides the underlying overlap identities and a single-piece result.",
+      "source_statement": "Problem 7.6 at the end of Section 7.3 on page 19 asks for all attainable ordered additive triple counts when the second set is a disjoint union of at most the given number of affine subspaces. Their dimensions may vary."
+    },
+    "dependencies": "The target imports Mathlib. Correspondence uses finite cardinalities, the intersection test for affine spaces, and independent subset selection within disjoint weight classes.",
+    "domains": "The size parameters, class multiplicities and candidate count are natural numbers. The ambient space is finite. Direction sums and intersections are over the field with three elements.",
+    "nonvacuity": "For dimension one, both sizes one and piece bound one, the zero shift and a singleton second set attain the count one. If an admissible partition fails to exist, both sides exclude every proposed count.",
+    "preparer": "site-publication-1104a67eb8e85e640dfc2eca7c268125ec53c6f2",
+    "reviewer": "site-review-BJJGjYW9Znczv4RBiiTnsL8K89l19IzcXIthDN4iTYU",
+    "source_sha256": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a",
+    "target_digest": "d76633ba5adafb890589b61a4fca8d138043832c14d55d851442ad763b8e31c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Johnson",
+      "Ananthakrishnan Ravi"
+    ],
+    "locator": "Section 7.3, final paragraph, Problem 7.6, page 19",
+    "path": "README.md",
+    "prior_credit": "Laura Johnson and Ananthakrishnan Ravi posed Problem 7.6 in their 2026 preprint. Their Proposition 7.2 and the translation identity in Section 2 give the single affine subspace case.",
+    "revision": "1104a67eb8e85e640dfc2eca7c268125ec53c6f2",
+    "sha256": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a"
+  },
+  "source_digest": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a",
+  "sources": {
+    "README.md": {
+      "sha256": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ n s t k : ℕ,\n      1 ≤ n → 1 ≤ s → s ≤ 3 ^ n → 1 ≤ t → t ≤ 3 ^ n → 1 ≤ k →\n      let V := Fin n → ZMod 3\n      ∀ value : ℕ,\n        (∃ A B : Finset V,\n          A.card = s ∧ B.card = t ∧\n          (∃ (m : ℕ) (offsets : Fin m → V) (directions : Fin m → Submodule (ZMod 3) V),\n            1 ≤ m ∧ m ≤ k ∧\n            (∀ i j : Fin m, i ≠ j → ∀ x : V,\n              x - offsets i ∈ directions i → x - offsets j ∉ directions j) ∧\n            (∀ x : V, x ∈ B ↔ ∃ i : Fin m, x - offsets i ∈ directions i)) ∧\n          ((A.product (B.product B)).filter (fun p => p.1 + p.2.1 = p.2.2)).card =\n            value) ↔\n        (∃ (m : ℕ) (offsets : Fin m → V) (directions : Fin m → Submodule (ZMod 3) V),\n          1 ≤ m ∧ m ≤ k ∧\n          (∀ i j : Fin m, i ≠ j → offsets j - offsets i ∉ directions i ⊔ directions j) ∧\n          Finset.sum Finset.univ\n            (fun i : Fin m => 3 ^ Module.finrank (ZMod 3) ↥(directions i)) = t ∧\n          let weight : V → ℕ := fun a =>\n            Finset.sum Finset.univ (fun p : Fin m × Fin m =>\n              if a + offsets p.1 - offsets p.2 ∈ directions p.1 ⊔ directions p.2 then\n                3 ^ Module.finrank (ZMod 3) ↥(directions p.1 ⊓ directions p.2)\n              else 0)\n          ∃ counts : Fin (t + 1) → ℕ,\n            (∀ j : Fin (t + 1),\n              counts j ≤ ((Finset.univ : Finset V).filter (fun a => weight a = j.val)).card) ∧\n            Finset.sum Finset.univ counts = s ∧\n            Finset.sum Finset.univ (fun j : Fin (t + 1) => j.val * counts j) = value)\n",
+    "state": "preparing",
+    "target_digest": "d76633ba5adafb890589b61a4fca8d138043832c14d55d851442ad763b8e31c4"
+  },
+  "target_id": "proposition"
+}

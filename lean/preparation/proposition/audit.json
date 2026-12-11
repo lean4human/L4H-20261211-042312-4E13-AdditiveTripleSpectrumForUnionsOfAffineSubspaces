@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Sizes one and the full ambient cardinality are included. The piece bound may exceed the second-set size.",
+      "clause": "parameter-range-and-ambient",
+      "conclusion": "The classification applies independently to each tuple with its prescribed dimension and sizes.",
+      "definitions": "Coordinate functions on the dimension index type are vectors over the three-element field.",
+      "dependencies": "With three entries available at every coordinate, the ambient cardinality is three raised to the dimension.",
+      "hypotheses": "The dimension and piece bound are positive. Both set sizes lie between one and the ambient cardinality.",
+      "nonvacuity": "Dimension one and both sizes one meet all the parameter conditions with piece bound one.",
+      "quantifiers": "Each admissible tuple of dimension, the two sizes and the piece bound is universally quantified.",
+      "scope_and_credit": "Section 1 defines the ambient space. Problem 7.6 on page 19 adds its positive size and piece bounds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full ambient cardinality the corresponding choice is the whole space. Size one is permitted.",
+      "clause": "sets-and-cardinalities",
+      "conclusion": "The same two sized witnesses are used in the ordered triple count.",
+      "definitions": "Lean finite sets represent ordinary subsets, so the cardinality counts distinct vectors.",
+      "dependencies": "Finiteness identifies subsets of the ambient space with finite sets without multiplicity.",
+      "hypotheses": "Each chosen set has its own prescribed size. The two sets may intersect.",
+      "nonvacuity": "Each requested size is individually attainable because it is at most the ambient cardinality.",
+      "quantifiers": "The attainable-count side existentially chooses both finite subsets of the ambient space.",
+      "scope_and_credit": "The size conditions and independent set choices come from the spectrum definition in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last two entries can coincide when the first is zero. The filtered cardinality can be zero.",
+      "clause": "ordered-triple-count",
+      "conclusion": "The filter has cardinality equal to the candidate value exactly when the selected pair attains it.",
+      "definitions": "The nested product stores the last two entries as a pair. The filter requires the first plus the second to equal the third.",
+      "dependencies": "The finite product and filter encode the page 1 count directly using vector addition.",
+      "hypotheses": "Both later entries come from the same second set. The original definition permits repeated entries and intersecting sets.",
+      "nonvacuity": "The zero shift as the sole first entry and a singleton second set produce one triple.",
+      "quantifiers": "The product ranges over all three ordered entries from the chosen sets.",
+      "scope_and_credit": "Page 1 defines the ordered count. Its difference identity agrees with the orientation of the Lean addition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero directions produce singleton pieces. A full direction gives a piece equal to the whole space.",
+      "clause": "affine-decomposition",
+      "conclusion": "The pointwise membership equivalence identifies the second set with the union of the indexed pieces.",
+      "definitions": "A point belongs to an affine piece when its difference from the offset belongs to the corresponding direction.",
+      "dependencies": "Translating a linear submodule produces a nonempty affine subspace, and every affine subspace has this form.",
+      "hypotheses": "The number of pieces is positive and bounded by the given upper bound. Each direction is chosen independently.",
+      "nonvacuity": "Every second set admits its singleton decomposition once the piece bound reaches its size.",
+      "quantifiers": "The second set has an existential decomposition. Disjointness ranges over all distinct piece indices and ambient points.",
+      "scope_and_credit": "Problem 7.6 imposes the disjoint union restriction and allows different dimensions. Section 2 defines affine subspaces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one piece the pairwise test is vacuous, and the size is required to be a power of three.",
+      "clause": "disjointness-and-union-size",
+      "conclusion": "Nonmembership gives disjointness. Summing the piece cardinalities then gives exactly the required union size.",
+      "definitions": "Two pieces meet exactly when their offset difference lies in the sum of their linear directions.",
+      "dependencies": "Translation preserves the cardinality of a direction subspace. Cardinalities add for disjoint unions.",
+      "hypotheses": "Closure under negation in a direction sum makes either sign of the offset difference valid for the test.",
+      "nonvacuity": "One full-dimensional piece witnesses a partition when the second-set size equals the ambient cardinality.",
+      "quantifiers": "The right predicate uses one existential decomposition and tests each ordered pair of distinct indices.",
+      "scope_and_credit": "Page 5 explains the affine cardinality rule. The offset test expresses the disjointness requested on page 19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero shift contributes the full second-set size. Every shift contributes at most that size because the destination is determined by the origin.",
+      "clause": "ordered-block-overlap",
+      "conclusion": "Each nonempty intersection is a translate of the intersection of the directions. The summed cardinalities therefore give the ordered overlap for the shift.",
+      "definitions": "For each pair, the eligible original points are in the origin piece and in the destination piece translated back by the shift.",
+      "dependencies": "Use the page 5 overlap identity, uniqueness of piece membership and the finite dimension cardinality rule.",
+      "hypotheses": "The direction-sum test detects a nonempty intersection. Disjointness gives a unique piece for each of the two points.",
+      "nonvacuity": "For a singleton second set, the zero shift contributes one and each other shift contributes zero.",
+      "quantifiers": "The weight is computed for every ambient shift by summing over all ordered pairs of pieces, including equal indices.",
+      "scope_and_credit": "Sections 1 and 2 supply the ordered count and overlap. Decomposing the overlap over ordered pairs of pieces is part of the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero class is included. The weight bound ensures every shift appears in a class. Both sides fail if the partition is infeasible.",
+      "clause": "pointwise-spectrum-criterion",
+      "conclusion": "A realizing first set yields these multiplicities. Conversely, choosing that many shifts from each class gives a first set whose weighted sum is the candidate count.",
+      "definitions": "A weight class consists of distinct ambient shifts of that overlap, and its capacity is their number.",
+      "dependencies": "The finite weight classes partition the possible shifts. Their cardinalities and weighted contributions add.",
+      "hypotheses": "Class multiplicities are natural numbers within the relevant capacities and sum to the first-set size.",
+      "nonvacuity": "When the first set is the ambient space, all classes are selected in full. Each ordered pair from the second set then contributes one triple.",
+      "quantifiers": "Each candidate value has its own biconditional. The right predicate chooses a multiplicity for every weight from zero through the second-set size.",
+      "scope_and_credit": "Problem 7.6 asks for all attainable values. The editorial right-hand criterion provides a finite test of each value using affine decomposition data.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e6579ed0b9bea9bee22da8dcdd826423993706a5331d5b98ca838127f7283df",
+  "repository": "lean4human/L4H-20261211-042312-4E13-AdditiveTripleSpectrumForUnionsOfAffineSubspaces",
+  "reviewer_operation": "site-review-BJJGjYW9Znczv4RBiiTnsL8K89l19IzcXIthDN4iTYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 fixes the ambient space and ordered count. Section 2 gives the affine definitions and overlaps. Problem 7.6 fixes the sizes and disjoint affine restriction. The left predicate contains these conditions for every admissible parameter choice and candidate value. The editorial right predicate computes each admissible decomposition’s shift overlaps and characterizes the first-set choices in both directions. The translation identity and Proposition 7.2 cover the single-piece case in the paper.",
+  "source_digest": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a",
+  "target_id": "proposition"
+}
