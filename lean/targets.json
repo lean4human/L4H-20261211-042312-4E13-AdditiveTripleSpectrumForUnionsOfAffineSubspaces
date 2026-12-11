@@ -24,6 +24,30 @@
           "value": "题目要求确定当两两不交的仿射子空间数目有上限时，哪些有序加法三元组计数可以取得。Lean 表述用方向子空间交集的维数及产生各重叠大小的平移向量数给出成员判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The prescribed positive size precludes an empty partition. The one-piece case gives the single affine subspace spectrum. When the piece bound reaches the second-set size, singleton pieces realize any choice of that set.",
+        "correspondence": {
+          "conclusion": "For each proposed count, attainment by an admissible pair is equivalent to an affine decomposition with shift multiplicities satisfying the class capacities, first-set size and weighted total.",
+          "correspondence": "Pairwise disjointness gives the union size and makes contributions from the ordered pairs of pieces add without duplication. Choosing independently within overlap classes recovers a set of shifts of the prescribed size and score.",
+          "definitions": "Ambient vectors are coordinate functions over the field of three elements. Finite sets encode the two subsets. An affine piece is represented by an offset and a linear direction submodule.",
+          "hypotheses": "The dimension and the piece bound are positive integers. Each set size is between one and the ambient cardinality. Pieces may differ in dimension and the two sets themselves may overlap.",
+          "reviewer": "site-review-BJJGjYW9Znczv4RBiiTnsL8K89l19IzcXIthDN4iTYU",
+          "scope": "The paper asks for the full spectrum under the affine restriction. The right-hand criterion is the editorial Lean formulation. The paper provides the underlying overlap identities and a single-piece result.",
+          "source_statement": "Problem 7.6 at the end of Section 7.3 on page 19 asks for all attainable ordered additive triple counts when the second set is a disjoint union of at most the given number of affine subspaces. Their dimensions may vary."
+        },
+        "dependencies": "The target imports Mathlib. Correspondence uses finite cardinalities, the intersection test for affine spaces, and independent subset selection within disjoint weight classes.",
+        "domains": "The size parameters, class multiplicities and candidate count are natural numbers. The ambient space is finite. Direction sums and intersections are over the field with three elements.",
+        "evidence": {
+          "audit_sha256": "adc76762fe37a28ae613ed56971c25f9f239a32bfdd0933956f2f563b6025a9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e6579ed0b9bea9bee22da8dcdd826423993706a5331d5b98ca838127f7283df"
+        },
+        "nonvacuity": "For dimension one, both sizes one and piece bound one, the zero shift and a singleton second set attain the count one. If an admissible partition fails to exist, both sides exclude every proposed count.",
+        "preparer": "site-publication-1104a67eb8e85e640dfc2eca7c268125ec53c6f2",
+        "reviewer": "site-review-BJJGjYW9Znczv4RBiiTnsL8K89l19IzcXIthDN4iTYU",
+        "source_sha256": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a",
+        "target_digest": "d76633ba5adafb890589b61a4fca8d138043832c14d55d851442ad763b8e31c4"
+      },
       "source": {
         "authors": [
           "Laura Johnson",
@@ -35,7 +59,7 @@
         "revision": "1104a67eb8e85e640dfc2eca7c268125ec53c6f2",
         "sha256": "ee3d00c8a7cd6458a9d8def8c71dda937be3e42de4089829baeaa3460fa0ab0a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d76633ba5adafb890589b61a4fca8d138043832c14d55d851442ad763b8e31c4"
     }
   }
